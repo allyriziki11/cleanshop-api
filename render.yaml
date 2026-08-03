@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: cleanshop-api
+    env: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+
+    envVars:
+      - key: APP_ENV
+        value: production
+
+      - key: APP_DEBUG
+        value: false
+
+      - key: LOG_CHANNEL
+        value: stack
+
+      - key: CACHE_STORE
+        value: file
+
+      - key: SESSION_DRIVER
+        value: file
+
+      - key: QUEUE_CONNECTION
+        value: database
+
+      - key: DB_CONNECTION
+        value: pgsql
+
+      - key: DB_HOST
+        fromDatabase:
+          name: cleanshop-db
+          property: host
+
+      - key: DB_PORT
+        fromDatabase:
+          name: cleanshop-db
+          property: port
+
+      - key: DB_DATABASE
+        fromDatabase:
+          name: cleanshop-db
+          property: database
+
+      - key: DB_USERNAME
+        fromDatabase:
+          name: cleanshop-db
+          property: user
+
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: cleanshop-db
+          property: password
+
+
+databases:
+  - name: cleanshop-db
+    plan: free
