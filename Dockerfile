@@ -20,3 +20,9 @@ RUN php artisan migrate --force || true
 EXPOSE 10000
 
 CMD php artisan serve --host=0.0.0.0 --port=$PORT
+
+COPY start.sh /var/www/html/start.sh
+
+RUN chmod +x /var/www/html/start.sh
+
+CMD ["/var/www/html/start.sh"]
